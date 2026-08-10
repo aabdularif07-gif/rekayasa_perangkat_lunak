@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hapus Admin</title>
+</head>
+<body>
+
+<h1>HAPUS DATA ADMIN</h1>
+
+<p>Apakah Anda yakin ingin menghapus data berikut?</p>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <td>User</td>
+        <td>{{ data.id_user }}</td>
+    </tr>
+
+</table>
+
+<br>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <button type="submit">
+        Ya, Hapus
+    </button>
+
+</form>
+
+<br>
+
+<a href="/admin-data/">Batal</a>
+
+</body>
+</html>

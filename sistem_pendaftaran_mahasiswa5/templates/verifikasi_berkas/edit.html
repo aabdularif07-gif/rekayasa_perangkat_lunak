@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Verifikasi Berkas</title>
+</head>
+<body>
+
+<h1>Edit Verifikasi Berkas</h1>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Update</button>
+
+</form>
+
+<br>
+
+<a href="/verifikasi/">Kembali</a>
+
+</body>
+</html>

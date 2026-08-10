@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tambah User</title>
+</head>
+<body>
+
+<h1>Tambah User</h1>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Simpan</button>
+
+</form>
+
+<br>
+
+<a href="/user/">Kembali</a>
+
+</body>
+</html>

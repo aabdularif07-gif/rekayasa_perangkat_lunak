@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tambah Seleksi</title>
+</head>
+<body>
+
+<h1>Tambah Seleksi</h1>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Simpan</button>
+
+</form>
+
+<br>
+
+<a href="/seleksi/">Kembali</a>
+
+</body>
+</html>

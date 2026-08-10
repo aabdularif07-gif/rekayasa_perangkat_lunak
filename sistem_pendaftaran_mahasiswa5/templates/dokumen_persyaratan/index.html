@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Dokumen Persyaratan</title>
+</head>
+<body>
+
+<h1>Data Dokumen Persyaratan</h1>
+
+<a href="/dokumen/upload/">Tambah Dokumen</a>
+
+<br><br>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>No</th>
+        <th>Pendaftaran</th>
+        <th>Jenis Dokumen</th>
+        <th>File</th>
+        <th>Keterangan</th>
+        <th>Aksi</th>
+    </tr>
+
+    {% for dokumen in data %}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ dokumen.id_pendaftaran }}</td>
+        <td>{{ dokumen.jenis_dokumen }}</td>
+        <td>{{ dokumen.file_path }}</td>
+        <td>{{ dokumen.keterangan }}</td>
+        <td>
+            <a href="/dokumen/{{ dokumen.id }}/">Detail</a>
+            <a href="/dokumen/{{ dokumen.id }}/edit/">Edit</a>
+            <a href="/dokumen/{{ dokumen.id }}/hapus/">Hapus</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6">Belum ada data.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+
+<a href="/">Kembali</a>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hapus Seleksi</title>
+</head>
+<body>
+
+<h1>Hapus Seleksi</h1>
+
+<p>Yakin ingin menghapus data ini?</p>
+
+<p>Tahap : {{ data.tahap }}</p>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <button type="submit">Ya, Hapus</button>
+
+</form>
+
+<br>
+
+<a href="/seleksi/">Batal</a>
+
+</body>
+</html>

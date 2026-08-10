@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tambah Calon Mahasiswa</title>
+</head>
+<body>
+
+<h1>Tambah Calon Mahasiswa</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Simpan</button>
+</form>
+
+<br>
+
+<a href="/calon-mahasiswa/">Kembali</a>
+
+</body>
+</html>

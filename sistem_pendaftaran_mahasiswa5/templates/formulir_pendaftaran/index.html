@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Formulir Pendaftaran</title>
+</head>
+<body>
+
+<h1>Data Formulir Pendaftaran</h1>
+
+<a href="/formulir/buat/">Tambah Data</a>
+
+<br><br>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>No</th>
+        <th>Pendaftaran</th>
+        <th>Nama Ayah</th>
+        <th>Nama Ibu</th>
+        <th>Sekolah Asal</th>
+        <th>Tahun Lulus</th>
+        <th>Aksi</th>
+    </tr>
+
+    {% for formulir in data %}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ formulir.id_pendaftaran }}</td>
+        <td>{{ formulir.nama_ayah }}</td>
+        <td>{{ formulir.nama_ibu }}</td>
+        <td>{{ formulir.sekolah_asal }}</td>
+        <td>{{ formulir.tahun_lulus }}</td>
+        <td>
+            <a href="/formulir/{{ formulir.id }}/">Detail</a>
+            <a href="/formulir/{{ formulir.id }}/edit/">Edit</a>
+            <a href="/formulir/{{ formulir.id }}/hapus/">Hapus</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="7">Belum ada data.</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">Kembali</a>
+
+</body>
+</html>

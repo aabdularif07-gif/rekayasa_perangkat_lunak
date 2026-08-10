@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tambah Notifikasi</title>
+</head>
+<body>
+
+<h1>Tambah Notifikasi</h1>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Simpan
+    </button>
+
+</form>
+
+<br>
+
+<a href="/notifikasi/">Kembali</a>
+
+</body>
+</html>

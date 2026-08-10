@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hapus Status Pendaftaran</title>
+</head>
+<body>
+
+<h1>Hapus Status Pendaftaran</h1>
+
+<p>Yakin ingin menghapus data berikut?</p>
+
+<p>
+    <b>{{ data.status }}</b>
+</p>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <button type="submit">
+        Ya, Hapus
+    </button>
+
+</form>
+
+<br>
+
+<a href="/status/">Batal</a>
+
+</body>
+</html>

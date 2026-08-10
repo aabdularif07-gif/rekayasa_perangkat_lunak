@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hapus Verifikasi Berkas</title>
+</head>
+<body>
+
+<h1>Hapus Verifikasi Berkas</h1>
+
+<p>Yakin ingin menghapus data ini?</p>
+
+<p>Status : {{ data.status }}</p>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <button type="submit">Ya, Hapus</button>
+
+</form>
+
+<br>
+
+<a href="/verifikasi/">Batal</a>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hapus Formulir</title>
+</head>
+<body>
+
+<h2>Hapus Formulir Pendaftaran</h2>
+
+<p>Yakin ingin menghapus formulir ini?</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <button type="submit">Ya, Hapus</button>
+
+</form>
+
+<br>
+
+<a href="/formulir/">Batal</a>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Seleksi</title>
+</head>
+<body>
+
+<h1>Data Seleksi</h1>
+
+<a href="/seleksi/buat/">Tambah Data</a>
+
+<br><br>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>No</th>
+        <th>Pendaftaran</th>
+        <th>Tahap</th>
+        <th>Nilai</th>
+        <th>Hasil</th>
+        <th>Tanggal Seleksi</th>
+        <th>Aksi</th>
+    </tr>
+
+    {% for i in data %}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ i.id_pendaftaran }}</td>
+        <td>{{ i.tahap }}</td>
+        <td>{{ i.nilai }}</td>
+        <td>{{ i.hasil }}</td>
+        <td>{{ i.tanggal_seleksi }}</td>
+        <td>
+            <a href="/seleksi/{{ i.id }}/">Detail</a>
+            <a href="/seleksi/{{ i.id }}/edit/">Edit</a>
+            <a href="/seleksi/{{ i.id }}/hapus/">Hapus</a>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">Kembali</a>
+
+</body>
+</html>

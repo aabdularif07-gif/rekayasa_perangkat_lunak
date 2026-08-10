@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hapus Calon Mahasiswa</title>
+</head>
+<body>
+
+<h2>Hapus Data</h2>
+
+<p>Yakin ingin menghapus data <b>{{ calon.nik }}</b> ?</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <button type="submit">
+        Ya, Hapus
+    </button>
+
+</form>
+
+<br>
+
+<a href="/calon-mahasiswa/">Batal</a>
+
+</body>
+</html>

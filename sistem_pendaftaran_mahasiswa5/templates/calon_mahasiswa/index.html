@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Calon Mahasiswa</title>
+</head>
+<body>
+
+<h1>Data Calon Mahasiswa</h1>
+
+<a href="/calon-mahasiswa/buat/">Tambah Data</a>
+<br><br>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>No</th>
+        <th>NIK</th>
+        <th>Tempat Lahir</th>
+        <th>Tanggal Lahir</th>
+        <th>Jenis Kelamin</th>
+        <th>Aksi</th>
+    </tr>
+
+    {% for calon_mahasiswa in data %}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ calon_mahasiswa.nik }}</td>
+        <td>{{ calon_mahasiswa.tempat_lahir }}</td>
+        <td>{{ calon_mahasiswa.tanggal_lahir }}</td>
+        <td>{{ calon_mahasiswa.jenis_kelamin }}</td>
+        <td>
+            <a href="/calon-mahasiswa/{{ calon_mahasiswa.id }}/">Detail</a>
+            <a href="/calon-mahasiswa/{{ calon_mahasiswa.id }}/edit/">Edit</a>
+            <a href="/calon-mahasiswa/{{ calon_mahasiswa.id }}/hapus/">Hapus</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6">Belum ada data.</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+<a href="/">Kembali</a>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Laporan</title>
+</head>
+<body>
+
+<h1>Data Laporan</h1>
+
+<a href="/laporan/buat/">Tambah Data</a>
+
+<br><br>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>No</th>
+        <th>Admin</th>
+        <th>Jenis Laporan</th>
+        <th>Periode Mulai</th>
+        <th>Periode Selesai</th>
+        <th>Aksi</th>
+    </tr>
+
+    {% for i in data %}
+
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ i.id_admin }}</td>
+        <td>{{ i.jenis_laporan }}</td>
+        <td>{{ i.periode_mulai }}</td>
+        <td>{{ i.periode_selesai }}</td>
+        <td>
+            <a href="/laporan/{{ i.id }}/">Detail</a>
+            <a href="/laporan/{{ i.id }}/edit/">Edit</a>
+            <a href="/laporan/{{ i.id }}/hapus/">Hapus</a>
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">Kembali</a>
+
+</body>
+</html>

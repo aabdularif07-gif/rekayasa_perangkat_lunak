@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Pendaftaran</title>
+</head>
+<body>
+
+<h1>Data Pendaftaran</h1>
+
+<a href="/pendaftaran/buat/">Tambah Data</a>
+
+<br><br>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>No</th>
+        <th>Calon Mahasiswa</th>
+        <th>Tanggal Daftar</th>
+        <th>Jalur</th>
+        <th>Prodi</th>
+        <th>Status</th>
+        <th>Aksi</th>
+    </tr>
+
+    {% for pendaftaran in data %}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ pendaftaran.id_calon }}</td>
+        <td>{{ pendaftaran.tanggal_daftar }}</td>
+        <td>{{ pendaftaran.jalur_pendaftaran }}</td>
+        <td>{{ pendaftaran.prodi_pilihan }}</td>
+        <td>{{ pendaftaran.status }}</td>
+        <td>
+            <a href="/pendaftaran/{{ pendaftaran.id }}/">Detail</a>
+            <a href="/pendaftaran/{{ pendaftaran.id }}/edit/">Edit</a>
+            <a href="/pendaftaran/{{ pendaftaran.id }}/hapus/">Hapus</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="7">Belum ada data.</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">Kembali</a>
+
+</body>
+</html>

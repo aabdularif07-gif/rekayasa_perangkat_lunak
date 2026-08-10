@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Verifikasi Berkas</title>
+</head>
+<body>
+
+<h1>Data Verifikasi Berkas</h1>
+
+<a href="/verifikasi/buat/">Tambah Data</a>
+
+<br><br>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>No</th>
+        <th>Dokumen</th>
+        <th>Panitia</th>
+        <th>Status</th>
+        <th>Tanggal Verifikasi</th>
+        <th>Aksi</th>
+    </tr>
+
+    {% for i in data %}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ i.id_dokumen }}</td>
+        <td>{{ i.id_panitia }}</td>
+        <td>{{ i.status }}</td>
+        <td>{{ i.tanggal_verifikasi }}</td>
+        <td>
+            <a href="/verifikasi/{{ i.id }}/">Detail</a>
+            <a href="/verifikasi/{{ i.id }}/edit/">Edit</a>
+            <a href="/verifikasi/{{ i.id }}/hapus/">Hapus</a>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">Kembali</a>
+
+</body>
+</html>

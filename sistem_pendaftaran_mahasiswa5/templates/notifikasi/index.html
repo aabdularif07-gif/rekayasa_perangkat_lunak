@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Notifikasi</title>
+</head>
+<body>
+
+<h1>Data Notifikasi</h1>
+
+<a href="/notifikasi/buat/">Tambah Data</a>
+
+<br><br>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>No</th>
+        <th>Pendaftaran</th>
+        <th>Judul</th>
+        <th>Status Baca</th>
+        <th>Tanggal Kirim</th>
+        <th>Aksi</th>
+    </tr>
+
+    {% for i in data %}
+
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ i.id_pendaftaran }}</td>
+        <td>{{ i.judul }}</td>
+        <td>{{ i.status_baca }}</td>
+        <td>{{ i.tanggal_kirim }}</td>
+        <td>
+            <a href="/notifikasi/{{ i.id }}/">Detail</a>
+            <a href="/notifikasi/{{ i.id }}/edit/">Edit</a>
+            <a href="/notifikasi/{{ i.id }}/hapus/">Hapus</a>
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">Kembali</a>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Status Pendaftaran</title>
+</head>
+<body>
+
+<h1>Data Status Pendaftaran</h1>
+
+<a href="/status/buat/">Tambah Data</a>
+
+<br><br>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>No</th>
+        <th>Pendaftaran</th>
+        <th>Status</th>
+        <th>Tanggal Status</th>
+        <th>Aksi</th>
+    </tr>
+
+    {% for i in data %}
+
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ i.id_pendaftaran }}</td>
+        <td>{{ i.status }}</td>
+        <td>{{ i.tanggal_status }}</td>
+        <td>
+            <a href="/status/{{ i.id }}/">Detail</a>
+            <a href="/status/{{ i.id }}/edit/">Edit</a>
+            <a href="/status/{{ i.id }}/hapus/">Hapus</a>
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">Kembali</a>
+
+</body>
+</html>
